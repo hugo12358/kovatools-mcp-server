@@ -1,0 +1,14 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      kovaLicenseKey:
+        type: string
+        description: Optional KovaTools Studio Pro/Ultra key (free single-doc & deterministic checks work without a key).
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["/app/index.mjs"],
+      env: config.kovaLicenseKey ? { KOVA_LICENSE_KEY: config.kovaLicenseKey } : {}
+    })
