@@ -1,0 +1,30 @@
+{
+  "name": "kovatools-mcp-server",
+  "version": "1.0.1",
+  "description": "Zero-dependency MCP server connecting Claude Desktop, Cursor, and AI agents to KovaTools Studio zero-retention finance, legal, compliance, and localization APIs.",
+  "type": "module",
+  "main": "index.mjs",
+  "bin": {
+    "kovatools-mcp-server": "./index.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT",
+  "homepage": "https://kovatoolsstudio.com/developers",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hugo12358/kovatools-mcp-server.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "invoice",
+    "vat",
+    "contract",
+    "translation",
+    "sql",
+    "compliance",
+    "kovatools"
+  ]
+}
