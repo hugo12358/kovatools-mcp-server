@@ -1,5 +1,7 @@
 # KovaTools Studio MCP Server (V11 — Remote HTTP + Local Stdio)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-hugo12358-kovatools-mcp-server-9b91ebf9/badge.svg)](https://www.tensorblock.co/mcp/servers/github-hugo12358-kovatools-mcp-server-9b91ebf9)
+
 [![Glama MCP Server](https://glama.ai/mcp/servers/hugo12358/kovatools-mcp-server/badge)](https://glama.ai/mcp/servers/hugo12358/kovatools-mcp-server)
 
 Connect **Claude Desktop, Cursor, Windsurf, Cline, and n8n** directly to **KovaTools Studio V11** — **20 zero-retention AI & browser-local finance, compliance, document, and developer suites + 10 local-law compliance advisory packs (`/advisory`)** hosted in Frankfurt, EU (`RESULT_CACHE_TTL_SEC=0`, zero file retention, no third-party model training).
