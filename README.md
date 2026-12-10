@@ -1,39 +1,68 @@
-# KovaTools Studio MCP Server (v2.0 — Remote HTTP + Local Stdio)
+# KovaTools Studio MCP Server (V11 — Remote HTTP + Local Stdio)
 
-Connect **Claude Desktop, Cursor, Windsurf, Cline, and n8n** directly to **KovaTools Studio V10** — **20 zero-retention AI & browser-local finance, compliance, document, and developer tool suites** hosted in Frankfurt, EU (`RESULT_CACHE_TTL_SEC=0`, zero file retention).
+[![Glama MCP Server](https://glama.ai/mcp/servers/hugo12358/kovatools-mcp-server/badge)](https://glama.ai/mcp/servers/hugo12358/kovatools-mcp-server)
 
-## Option 1: Zero-Install Remote MCP Server (Recommended — 10 Live Tools)
+Connect **Claude Desktop, Cursor, Windsurf, Cline, and n8n** directly to **KovaTools Studio V11** — **20 zero-retention AI & browser-local finance, compliance, document, and developer suites + 10 local-law compliance advisory packs (`/advisory`)** hosted in Frankfurt, EU (`RESULT_CACHE_TTL_SEC=0`, zero file retention, no third-party model training).
 
-KovaTools Studio V10 exposes a stateless **JSON-RPC 2.0 Remote MCP endpoint** directly over HTTPS:
+- **Official MCP Registry**: `io.github.hugo12358/kovatools-mcp-server@1.0.1`
+- **Glama Registry**: https://glama.ai/mcp/servers/hugo12358/kovatools-mcp-server
+- **MCP Discovery**: `https://kovatoolsstudio.com/.well-known/mcp.json`
+
+---
+
+## Option 1: Zero-Install Remote MCP Server (Recommended — 11 Live Tools, 10 Free & Keyless)
+
+KovaTools Studio V11 exposes a stateless **Streamable HTTP / JSON-RPC 2.0 Remote MCP endpoint** directly over HTTPS:
 
 ```text
 https://kovatoolsstudio.com/api/mcp
 ```
 
-Verify available tools in 1 second:
+Add directly to Claude Desktop, Cursor, Windsurf, or n8n (no API key needed for all 10 deterministic tools):
+
+```json
+{
+  "mcpServers": {
+    "kovatools": {
+      "url": "https://kovatoolsstudio.com/api/mcp"
+    }
+  }
+}
+```
+
+Verify available tools or test `kova_run_advisory` in 1 second:
 ```bash
 curl -sS -X POST https://kovatoolsstudio.com/api/mcp \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+
+curl -sS -X POST https://kovatoolsstudio.com/api/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"kova_run_advisory","arguments":{"packId":"us-tax-schedule-c","useSample":true}}}'
 ```
 
-### Exposed Deterministic Tools (10 Live Tools)
-| Tool Category | Capability | Live Web UI |
-|---|---|---|
-| **EU VAT & E-Invoicing** | EU VIES live VAT ID check, XRechnung / ZUGFeRD / Factur-X validation, line-item math check | [StatementAudit](https://kovatoolsstudio.com/invoice-auditor) |
-| **Japan Qualified Invoice** | Japan T-number verification & Reiwa 8 (2026) transitional deduction rate (`80% → 70% → 50% → 30% → 0%`) | [StatementAudit JP](https://kovatoolsstudio.com/lang/ja) |
-| **ECB Live FX** | Official ECB / Frankfurter real-time exchange rates | [Tax & FX Calc](https://kovatoolsstudio.com/calculators) |
-| **Trade Compliance** | EU CBAM scope check, EUDR GeoJSON 6-decimal & polygon-closure validator, Incoterms 2020 landed cost | [TradeLens](https://kovatoolsstudio.com/trade-compliance) |
-| **Accessibility** | Deterministic WCAG 2.2 AA/AAA contrast math (`4.5:1` / `3:1`), HTML/ARIA & PDF/UA checks | [AccessAudit](https://kovatoolsstudio.com/accessibility-auditor) |
-| **Commercial Real Estate** | NNN lease CAM cap & Cap Rate deterministic checks | [PropBid](https://kovatoolsstudio.com/lease-bid-auditor) |
-| **Legal & Compliance** | NDA/contract red-flag scanning, EU AI Act / GDPR RoPA / SOC 2 gap workflows | [AuditReady](https://kovatoolsstudio.com/compliance-auditor) |
-| **Web Fetch (SSRF-safe)** | Clean Markdown extraction for agent workflows | [Developer Portal](https://kovatoolsstudio.com/developers) |
+### Exposed Live Tools (11 Tools — 10 Deterministic & Keyless)
+| MCP Tool | Key Required? | Capability | Live Web UI |
+|---|---|---|---|
+| **`kova_run_advisory`** *(NEW in V11)* | No | Runs 10 local-law compliance advisory packs (`us-tax-schedule-c`, `jp-tax-invoice-reiwa8`, `eu-de-vat-xrechnung`, `us-medbill-dispute`, `crossborder-contract-counsel`, `global-employment-hr`, `privacy-dpa-hipaa-gdpr`, `ma-commercial-diligence`, `edu-grant-compliance`, `trade-cre-advisory`) with statutory citations, 0–100 readiness score & missing-info flags | [Advisory Hub](https://kovatoolsstudio.com/advisory) |
+| **`kova_check_eu_vat`** | No | EU VIES live VAT ID check (`{countryCode, vatNumber}`) | [StatementAudit](https://kovatoolsstudio.com/invoice-auditor) |
+| **`kova_check_jp_t_number`** | No | Japan Qualified Invoice T-number verification & Reiwa 8 transitional deduction (`80% → 70% → 50% → 30% → 0%`) | [StatementAudit JP](https://kovatoolsstudio.com/lang/ja) |
+| **`kova_fx_convert`** | No | Official ECB / Frankfurter real-time exchange rates | [Tax & FX Calc](https://kovatoolsstudio.com/calculators) |
+| **`kova_audit_invoice`** | No | Line-item invoice math, XRechnung / ZUGFeRD / Factur-X & VAT drift verification | [StatementAudit](https://kovatoolsstudio.com/invoice-auditor) |
+| **`kova_audit_contract`** | No | Deterministic contract red-flag & clause risk scanner | [ClauseAudit](https://kovatoolsstudio.com/contract-auditor) |
+| **`kova_check_cbam_eudr`** | No | EU CBAM CN-code scope check + EUDR GeoJSON 6-decimal & polygon ring-closure validator | [TradeLens](https://kovatoolsstudio.com/trade-compliance) |
+| **`kova_calc_landed_cost`** | No | Incoterms 2020 deterministic customs duty, freight & landed-cost calculator | [TradeLens](https://kovatoolsstudio.com/trade-compliance) |
+| **`kova_audit_wcag`** | No | Deterministic WCAG 2.2 AA/AAA HTML & contrast ratio audit | [AccessAudit](https://kovatoolsstudio.com/accessibility-auditor) |
+| **`kova_calc_nnn_lease`** | No | Commercial NNN lease CAM cap & rent schedule verification | [PropBid](https://kovatoolsstudio.com/lease-bid-auditor) |
+| **`kova_run_recipe`** | Launch Free / Pro Key | Multi-step Kova Flow recipe orchestration on zero-retention EU Frankfurt GPU | [Developer Portal](https://kovatoolsstudio.com/developers) |
+
+> *Compliance boundary: Results are deterministic analytical preparation and verification assistance — not licensed legal representation, tax filing, customs brokerage, or medical advice.*
 
 ---
 
 ## Option 2: Zero-Dependency Local Stdio MCP Server (`npx`)
 
-Add to `claude_desktop_config.json` or `.cursor/mcp.json`:
+For MCP clients that only speak `stdio`, add to `claude_desktop_config.json` or `.cursor/mcp.json`:
 
 ```json
 {
@@ -42,15 +71,15 @@ Add to `claude_desktop_config.json` or `.cursor/mcp.json`:
       "command": "npx",
       "args": ["-y", "github:hugo12358/kovatools-mcp-server"],
       "env": {
-        "KOVATOOLS_API_KEY": ""
+        "KOVA_LICENSE_KEY": ""
       }
     }
   }
 }
 ```
 
-- Single-file & deterministic checks work **free with no signup**.
-- Need Pro batch credits or Ultra dual-model review? Claim Early Access credits (`EARLYFREE`) at [kovatoolsstudio.com/rewards](https://kovatoolsstudio.com/rewards) or view full REST & MCP docs at [kovatoolsstudio.com/developers](https://kovatoolsstudio.com/developers).
+- All 10 deterministic tools + single-file & browser-local web tools work **free with no signup**.
+- Claim 60 free Early Access Pro batch credits with code **`EARLYFREE`** at [kovatoolsstudio.com/rewards](https://kovatoolsstudio.com/rewards) or explore full API docs at [kovatoolsstudio.com/developers](https://kovatoolsstudio.com/developers).
 
 ---
 
@@ -64,6 +93,7 @@ Drop any of our 4 free, zero-tracking, `frame-ancestors *` micro-widgets into yo
 
 ## Links
 - Website: https://kovatoolsstudio.com
+- V11 Local-Law Advisory Hub (10 Packs): https://kovatoolsstudio.com/advisory
 - 20 Tool Suites (DE / JA / FR / ES / PT-BR): [DE](https://kovatoolsstudio.com/lang/de) · [JA](https://kovatoolsstudio.com/lang/ja) · [FR](https://kovatoolsstudio.com/lang/fr) · [ES](https://kovatoolsstudio.com/lang/es) · [PT-BR](https://kovatoolsstudio.com/lang/pt-br)
 - API Examples Repo: https://github.com/hugo12358/kovatools-api-examples
 - Embeddable Widgets Showcase: https://github.com/hugo12358/free-compliance-embed-widgets
