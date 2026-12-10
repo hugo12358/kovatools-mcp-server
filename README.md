@@ -1,23 +1,39 @@
-# KovaTools Studio MCP Server (`kovatools-mcp-server`)
+# KovaTools Studio MCP Server (v2.0 — Remote HTTP + Local Stdio)
 
-A **zero-dependency** Model Context Protocol (MCP) server (Node.js 20+, stdio JSON-RPC 2.0) connecting **Claude Desktop**, **Cursor**, **Windsurf**, and any MCP-compatible agent to **[KovaTools Studio](https://kovatoolsstudio.com)**'s zero-retention, deterministic document, translation, contract, study, and developer REST APIs.
+Connect **Claude Desktop, Cursor, Windsurf, Cline, and n8n** directly to **KovaTools Studio V10** — **20 zero-retention AI & browser-local finance, compliance, document, and developer tool suites** hosted in Frankfurt, EU (`RESULT_CACHE_TTL_SEC=0`, zero file retention).
 
-> **Core engineering guarantee**: *Code checks, the model reads.* Invoices are mathematically audited for VAT/line-item discrepancies in code; SRT timecodes, JSON/YAML keys, and placeholders are locked in code before translation; requests run in memory on private Frankfurt/EU infrastructure with zero retention.
+## Option 1: Zero-Install Remote MCP Server (Recommended — 10 Live Tools)
 
-## Available MCP Tools (5)
+KovaTools Studio V10 exposes a stateless **JSON-RPC 2.0 Remote MCP endpoint** directly over HTTPS:
 
-| Tool Name | API Endpoint | What It Does |
-| --- | --- | --- |
-| `audit_invoice` | `POST /api/audit-invoice` | Extracts line items from invoice/statement text, recomputes subtotal/discount/VAT mathematically in code, returns CSV + dispute email draft. |
-| `translate_structured_file` | `POST /api/translate-srt` | Translates `.srt`/`.vtt` subtitles or `i18n` JSON/YAML/PO files with 100% locked timecodes, keys, and placeholders. |
-| `review_contract` | `POST /api/audit-contract` | Role-aware red-flag review or V1-vs-V2 redline comparison for NDAs, freelance agreements, leases, and SaaS contracts. |
-| `convert_sql_dialect` | `POST /api/dev-tools` | Converts SQL/DDL across Oracle, MySQL, MSSQL, PostgreSQL, Snowflake, and BigQuery with migration warnings. |
-| `generate_anki_cards` | `POST /api/study-tools` | Turns notes/papers into Basic & Cloze Anki TSV decks, multiple-choice quizzes, and Mermaid mind maps. |
+```text
+https://kovatoolsstudio.com/api/mcp
+```
 
-## Quick Start (Claude Desktop / Cursor / Windsurf)
+Verify available tools in 1 second:
+```bash
+curl -sS -X POST https://kovatoolsstudio.com/api/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
 
-1. Claim a free Early Access Pro license key (30 free credits, no signup, no credit card) at **[https://kovatoolsstudio.com/rewards](https://kovatoolsstudio.com/rewards)** — and optionally enter promo code **`EARLYFREE`** for **+30 extra credits**.
-2. Clone or run directly via `npx` from GitHub:
+### Exposed Deterministic Tools (10 Live Tools)
+| Tool Category | Capability | Live Web UI |
+|---|---|---|
+| **EU VAT & E-Invoicing** | EU VIES live VAT ID check, XRechnung / ZUGFeRD / Factur-X validation, line-item math check | [StatementAudit](https://kovatoolsstudio.com/invoice-auditor) |
+| **Japan Qualified Invoice** | Japan T-number verification & Reiwa 8 (2026) transitional deduction rate (`80% → 70% → 50% → 30% → 0%`) | [StatementAudit JP](https://kovatoolsstudio.com/lang/ja) |
+| **ECB Live FX** | Official ECB / Frankfurter real-time exchange rates | [Tax & FX Calc](https://kovatoolsstudio.com/calculators) |
+| **Trade Compliance** | EU CBAM scope check, EUDR GeoJSON 6-decimal & polygon-closure validator, Incoterms 2020 landed cost | [TradeLens](https://kovatoolsstudio.com/trade-compliance) |
+| **Accessibility** | Deterministic WCAG 2.2 AA/AAA contrast math (`4.5:1` / `3:1`), HTML/ARIA & PDF/UA checks | [AccessAudit](https://kovatoolsstudio.com/accessibility-auditor) |
+| **Commercial Real Estate** | NNN lease CAM cap & Cap Rate deterministic checks | [PropBid](https://kovatoolsstudio.com/lease-bid-auditor) |
+| **Legal & Compliance** | NDA/contract red-flag scanning, EU AI Act / GDPR RoPA / SOC 2 gap workflows | [AuditReady](https://kovatoolsstudio.com/compliance-auditor) |
+| **Web Fetch (SSRF-safe)** | Clean Markdown extraction for agent workflows | [Developer Portal](https://kovatoolsstudio.com/developers) |
+
+---
+
+## Option 2: Zero-Dependency Local Stdio MCP Server (`npx`)
+
+Add to `claude_desktop_config.json` or `.cursor/mcp.json`:
 
 ```json
 {
@@ -26,30 +42,29 @@ A **zero-dependency** Model Context Protocol (MCP) server (Node.js 20+, stdio JS
       "command": "npx",
       "args": ["-y", "github:hugo12358/kovatools-mcp-server"],
       "env": {
-        "KOVA_LICENSE_KEY": "YOUR_KOVA_LICENSE_KEY"
+        "KOVATOOLS_API_KEY": ""
       }
     }
   }
 }
 ```
 
-### Local Verification Test
+- Single-file & deterministic checks work **free with no signup**.
+- Need Pro batch credits or Ultra dual-model review? Claim Early Access credits (`EARLYFREE`) at [kovatoolsstudio.com/rewards](https://kovatoolsstudio.com/rewards) or view full REST & MCP docs at [kovatoolsstudio.com/developers](https://kovatoolsstudio.com/developers).
 
-```bash
-node index.mjs <<'EOF'
-{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"test","version":"1.0"}}}
-{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
-EOF
-```
+---
 
-## Links & Ecosystem
+## Free Zero-Tracking Embeddable Compliance & Dev Micro-Widgets
 
-- **Web App (11 Zero-Retention Tools)**: https://kovatoolsstudio.com
-- **Interactive REST API Playground**: https://kovatoolsstudio.com/developers
-- **Open-Source API Examples (cURL / Python / Node.js)**: https://github.com/hugo12358/kovatools-api-examples
-- **AI-Readable Spec (`llms.txt`)**: https://kovatoolsstudio.com/llms.txt
-- **Engineering Deep-Dive (DEV Community)**: https://dev.to/hugo12358/why-llms-quietly-break-excel-formulas-and-srt-timestamps-and-how-we-fixed-it-with-deterministic-1f0c
+Drop any of our 4 free, zero-tracking, `frame-ancestors *` micro-widgets into your docs, blog, or internal wiki:
+- **WCAG 2.2 Contrast Checker**: `https://kovatoolsstudio.com/embed/contrast`
+- **EU E-Invoicing 2026/2027 Deadline Checker**: `https://kovatoolsstudio.com/embed/einvoice-2027`
+- **LLM Token & API Cost Calculator**: `https://kovatoolsstudio.com/embed/llm-cost`
+- **Mermaid Diagram Live Preview**: `https://kovatoolsstudio.com/embed/mermaid`
 
-## License
-
-MIT
+## Links
+- Website: https://kovatoolsstudio.com
+- 20 Tool Suites (DE / JA / FR / ES / PT-BR): [DE](https://kovatoolsstudio.com/lang/de) · [JA](https://kovatoolsstudio.com/lang/ja) · [FR](https://kovatoolsstudio.com/lang/fr) · [ES](https://kovatoolsstudio.com/lang/es) · [PT-BR](https://kovatoolsstudio.com/lang/pt-br)
+- API Examples Repo: https://github.com/hugo12358/kovatools-api-examples
+- Embeddable Widgets Showcase: https://github.com/hugo12358/free-compliance-embed-widgets
+- License: MIT
