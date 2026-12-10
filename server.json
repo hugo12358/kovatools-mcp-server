@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.hugo12358/kovatools-mcp-server",
+  "title": "KovaTools Studio",
+  "description": "Zero-retention finance, legal, compliance & localization MCP server (EU VIES VAT, ECB FX, Japan T-number, invoice/contract audits, CBAM/EUDR, WCAG 2.2).",
+  "repository": {
+    "url": "https://github.com/hugo12358/kovatools-mcp-server",
+    "source": "github"
+  },
+  "version": "1.0.1",
+  "websiteUrl": "https://kovatoolsstudio.com/developers",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://kovatoolsstudio.com/api/mcp"
+    }
+  ]
+}
