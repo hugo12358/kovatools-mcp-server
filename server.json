@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.hugo12358/kovatools-mcp-server",
   "title": "KovaTools Studio",
-  "description": "Zero-retention finance, tax & compliance MCP: EU VIES VAT, ECB FX, JP T-number, invoice & WCAG.",
+  "description": "12 finance, e-invoice (EN 16931/XRechnung), tax & compliance MCP tools (11 keyless, zero-retention).",
   "repository": {
     "url": "https://github.com/hugo12358/kovatools-mcp-server",
     "source": "github"
   },
-  "version": "1.0.1",
+  "version": "12.1.0",
   "websiteUrl": "https://kovatoolsstudio.com/developers",
   "remotes": [
     {

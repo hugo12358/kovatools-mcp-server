@@ -1,11 +1,15 @@
 {
   "name": "kovatools-mcp-server",
-  "version": "1.0.1",
-  "description": "Zero-dependency MCP server connecting Claude Desktop, Cursor, and AI agents to KovaTools Studio zero-retention finance, legal, compliance, and localization APIs.",
+  "version": "12.1.0",
+  "description": "Zero-dependency MIT Stdio <-> Streamable HTTP MCP bridge exposing 12 deterministic finance, e-invoicing (EN 16931 / XRechnung), tax & compliance tools (11 keyless, EU Frankfurt zero-retention).",
   "type": "module",
   "main": "index.mjs",
   "bin": {
     "kovatools-mcp-server": "./index.mjs"
+  },
+  "scripts": {
+    "start": "node ./index.mjs",
+    "test": "node --test ./test.mjs"
   },
   "engines": {
     "node": ">=20.0.0"
@@ -18,13 +22,20 @@
   },
   "keywords": [
     "mcp",
+    "mcp-server",
     "model-context-protocol",
+    "remote-mcp",
     "invoice",
     "vat",
+    "eu-vat",
+    "en16931",
+    "xrechnung",
+    "japan-invoice",
+    "bookkeeping",
     "contract",
-    "translation",
-    "sql",
+    "wcag",
     "compliance",
+    "zero-retention",
     "kovatools"
   ]
 }
