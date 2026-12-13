@@ -1,6 +1,7 @@
 # KovaTools Studio MCP Server — Remote HTTP + Local Stdio
 
 [![Glama Grade A Remote Connector](https://img.shields.io/badge/Glama_Remote_Connector-Grade_A-10b981?style=flat-square)](https://glama.ai/mcp/connectors/io.github.hugo12358/kovatools-mcp-server)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/hugo12358/kovatools-mcp-server)
 [![Glama MCP Server](https://glama.ai/mcp/servers/hugo12358/kovatools-mcp-server/badge)](https://glama.ai/mcp/servers/hugo12358/kovatools-mcp-server)
 [![Serverdex Verified](https://img.shields.io/badge/Serverdex-Verified_100%2F100-6366f1?style=flat-square)](https://serverdex.io/server/io-github-hugo12358-kovatools-mcp-server)
 
